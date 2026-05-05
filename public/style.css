@@ -1,40 +1,107 @@
-*, *::before, *::after {
+body {
+  margin: 0;
+  background: #1a1a1a;
+  color: #fff;
+  font-family: sans-serif;
+}
+
+.frame {
+  position: fixed;
+  top: 0;
+  width: 20vw;
+  height: 100vh;
+  pointer-events: none;
+}
+.frame-left  { left: 0; }
+.frame-right { right: 0; }
+
+.decoration {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  image-rendering: pixelated;
+  object-fit: contain;
+}
+
+.scroll {
+  width: 60vw;
+  margin: 0 auto;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.post {
+  margin-bottom: 40px;
+}
+
+.post-time {
+  display: block;
+  font-size: 0.75rem;
+  color: #888;
+  margin-bottom: 4px;
+}
+
+.post-message {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.open-modal-btn {
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+.modal-overlay[hidden] { display: none; }
+
+.modal {
+  background: #2a2a2a;
+  padding: 20px;
+  width: 90%;
+  max-width: 500px;
+}
+
+.message-input {
+  width: 100%;
+  min-height: 120px;
+  background: #1a1a1a;
+  color: #fff;
+  border: 1px solid #555;
+  padding: 8px;
+  font-family: inherit;
   box-sizing: border-box;
 }
 
-* {
-  margin: 0;
+.modal-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 0.85rem;
 }
 
-html {
-  -webkit-text-size-adjust: 100%;
+.char-counter { color: #888; }
+.modal-error  { color: #ff6b6b; }
+
+.modal-buttons {
+  margin-top: 12px;
+  text-align: right;
 }
 
-body {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-size: 1rem;
-  line-height: 1.5;
-  color: #1a1a1a;
-  background: #fff;
-  padding: 1.5rem;
-  max-width: 720px;
-  margin: 0 auto;
-}
-
-h1, h2, h3 {
-  line-height: 1.2;
-  margin-bottom: 0.5em;
-}
-
-a {
-  color: #0066cc;
-}
-
-:focus-visible {
-  outline: 3px solid #0066cc;
-  outline-offset: 2px;
-}
-
-button, input, select, textarea {
-  font: inherit;
+.modal-buttons button {
+  margin-left: 8px;
+  padding: 6px 14px;
+  cursor: pointer;
 }
